@@ -1,0 +1,17 @@
+.settings { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.settings .form-row .form-group { min-width: 0; }
+
+.card__desc { color: var(--text-muted); font-size: 13px; margin: -8px 0 16px; }
+
+.form-success {
+  background: var(--green-soft); color: var(--green);
+  font-size: 13px; font-weight: 500;
+  padding: 9px 12px; border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.card--danger { border-color: #fecaca; }
+.card--danger .card__title { color: var(--red); }
+.btn--danger { background: var(--red); color: #fff; }
+.btn--danger:hover { background: #b91c1c; box-shadow: var(--shadow-md); }
+
