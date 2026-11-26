@@ -44,13 +44,13 @@ The application allows users to create, manage, and track tasks with different p
 > **Note:** Add your application screenshots inside a folder named `screenshots` in the project root and update the image paths below to match your actual filenames.
 
 ### Dashboard
-![Dashboard](../Images/dashboard.png)
+![Dashboard](./Images/dashboard.png)
 
 ### Task Management
-![Task Management](../Images/task-management.png)
+![Task Management](./Images/task-management.png)
 
 ### Add New Task
-![Add New Task](../Images/new_task.png)
+![Add New Task](./Images/new_task.png)
 
 ---
 
