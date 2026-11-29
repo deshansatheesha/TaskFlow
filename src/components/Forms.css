@@ -45,12 +45,13 @@ textarea.form-input { resize: vertical; }
 .modal {
   position: fixed; inset: 0; z-index: 50;
   display: grid; place-items: center;
-  padding: 16px;
+  padding: 20px;
   background: rgba(15, 23, 42, 0.45);
+  overflow-y: auto;
 }
 .modal__dialog {
   width: 100%; max-width: 480px;
-  max-height: 90vh; overflow-y: auto;
+  max-height: min(90vh, 760px); overflow-y: auto;
   background: var(--surface);
   border-radius: 16px;
   padding: 24px;
@@ -59,6 +60,13 @@ textarea.form-input { resize: vertical; }
 .modal__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .modal__title { font-size: 18px; font-weight: 700; }
 .modal__footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 520px) {
+  .modal { place-items: end center; padding: 12px 12px max(12px, env(safe-area-inset-bottom)); }
+  .modal__dialog { max-height: 92vh; padding: 20px; border-radius: 16px 16px 12px 12px; }
+  .form-row { flex-direction: column; gap: 0; }
+  .modal__footer .btn { flex: 1; justify-content: center; }
+}
 
 .auth-switch { margin-top: 18px; text-align: center; font-size: 13px; color: var(--text-muted); }
 .link { color: var(--primary); font-weight: 600; }

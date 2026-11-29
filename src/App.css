@@ -6,26 +6,16 @@ ul { list-style: none; }
 
 .app { display: flex; min-height: 100vh; }
 .main { flex: 1; /*margin-left: var(--sidebar-width);*/ min-width: 0; }
-.content { padding: 28px 100px 40px; /*max-width: 1400px;*/ }
+.content { padding: 28px clamp(16px, 5vw, 100px) 40px; }
 
 @media (max-width: 1200px) {
   .layout { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 900px) {
-  .columns { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
   .sidebar { display: none; }
   .main { margin-left: 0; }
-  .topbar { padding: 0 16px; }
-  .content { padding: 20px 16px 32px; }
+  .topbar { padding: 0 20px; }
+  .content { padding: 24px 20px 32px; }
   .user__info { display: none; }
-  .page-header { flex-direction: column; align-items: flex-start; }
-}
-
-@media (max-width: 520px) {
-  .stats { grid-template-columns: 1fr; }
 }

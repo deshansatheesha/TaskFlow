@@ -30,7 +30,7 @@ function App(){
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
 
   const addTask = (newTask) => {
-    setTasks([...tasks, {
+    setTasks(currentTasks => [...currentTasks, {
         id: Date.now(),
         ...newTask
     }]);

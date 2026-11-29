@@ -3,7 +3,7 @@
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px;
   height: 64px;
-  padding: 0 100px;
+  padding: 0 clamp(16px, 5vw, 100px);
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);

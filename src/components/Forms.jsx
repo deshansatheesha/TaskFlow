@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 function Forms({ isOpen, onClose, addTask}){
 
+    const titleInputRef = useRef(null);
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [priority, setPriority] = useState('Medium');
@@ -9,6 +10,18 @@ function Forms({ isOpen, onClose, addTask}){
     const [dueDate, setDueDate] = useState('');
 
     const [error, setError] = useState('');
+
+    useEffect(() => {
+        if (!isOpen) return undefined;
+
+        titleInputRef.current?.focus();
+        const handleKeyDown = (event) => {
+            if (event.key === 'Escape') onClose();
+        };
+        document.addEventListener('keydown', handleKeyDown);
+
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, onClose]);
 
     const handleSubmit = (e) => {
     e.preventDefault();
@@ -55,7 +68,9 @@ function Forms({ isOpen, onClose, addTask}){
     if (!isOpen) return null;
     
     return(
-        <div id="task-modal" className="modal" >
+        <div id="task-modal" className="modal" onMouseDown={(event) => {
+            if (event.target === event.currentTarget) onClose();
+        }}>
             <div className="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div className="modal__header">
                 <h2 id="modal-title" className="modal__title">New Task</h2>
@@ -65,7 +80,20 @@ function Forms({ isOpen, onClose, addTask}){
             <form id="task-form" noValidate onSubmit={handleSubmit}>
                 <div className="form-group">
                 <label className="form-label" htmlFor="task-title">Title</label>
-                <input className="form-input" value={title} onChange={(e) => setTitle(e.target.value)} type="text" id="task-title" placeholder="e.g. Finish React practice" />
+                <input
+                    ref={titleInputRef}
+                    className="form-input"
+                    value={title}
+                    onChange={(e) => {
+                        setTitle(e.target.value);
+                        setError('');
+                    }}
+                    type="text"
+                    id="task-title"
+                    placeholder="e.g. Finish React practice"
+                    aria-invalid={Boolean(error && !title.trim())}
+                    aria-describedby={error && !title.trim() ? 'task-error' : undefined}
+                />
                 </div>
 
                 <div className="form-group">
@@ -95,7 +123,18 @@ function Forms({ isOpen, onClose, addTask}){
 
                 <div className="form-group">
                 <label className="form-label" htmlFor="task-due">Due date</label>
-                <input className="form-input" type="date" id="task-due" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+                <input
+                    className="form-input"
+                    type="date"
+                    id="task-due"
+                    value={dueDate}
+                    onChange={(e) => {
+                        setDueDate(e.target.value);
+                        setError('');
+                    }}
+                    aria-invalid={Boolean(error && !dueDate)}
+                    aria-describedby={error && !dueDate ? 'task-error' : undefined}
+                />
                 </div>
 
                 {error ? (
