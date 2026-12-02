@@ -8,10 +8,6 @@ ul { list-style: none; }
 .main { flex: 1; /*margin-left: var(--sidebar-width);*/ min-width: 0; }
 .content { padding: 28px clamp(16px, 5vw, 100px) 40px; }
 
-@media (max-width: 1200px) {
-  .layout { grid-template-columns: 1fr; }
-}
-
 @media (max-width: 768px) {
   .sidebar { display: none; }
   .main { margin-left: 0; }
@@ -19,3 +15,4 @@ ul { list-style: none; }
   .content { padding: 24px 20px 32px; }
   .user__info { display: none; }
 }
+

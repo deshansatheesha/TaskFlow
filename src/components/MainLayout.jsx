@@ -5,6 +5,10 @@ function MainLayout({mytasks,select_deletetask,updateTaskStatus}){
   const complete_taskes = mytasks.filter(task => task.status === 'Completed');
 
   const today_date = new Date().toISOString().split('T')[0];
+
+  const recentTasks = [...mytasks]
+  .sort((a, b) => b.id - a.id)
+  .slice(0, 5);
     
   return(
         <div className="layout">   
@@ -141,21 +145,54 @@ function MainLayout({mytasks,select_deletetask,updateTaskStatus}){
             </div>
           </section>
 
-          {/*<aside className="panel">
+          <aside className="panel">
 
-            <section className="card">
+            {/* <section className="card">
               <h2 className="card__title">⏰ Upcoming Reminders</h2>
               <ul className="deadline-list" id="upcoming-list"></ul>
-            </section>
+            </section> */}
     
             <section className="card">
               <h2 className="card__title">🆕 Recently Added</h2>
-              <ul className="recent-list" id="recent-list"></ul>
-            </section>
+              {recentTasks.length > 0 ? (
+                <ul className="recent-list">
 
-          </aside>-->*/}
-        </div>
-    );
+                  {recentTasks.map(task => (
+                    <li className="recent-item" key={task.id}>
+
+                      <span className={`recent-item__dot ${
+                        task.status === "Pending"
+                          ? "recent-item__dot--todo"
+                          : task.status === "In Progress"
+                          ? "recent-item__dot--progress"
+                          : "recent-item__dot--done"
+                      }`}></span>
+
+                      <div>
+                        <p className="recent-item__title">
+                          {task.title}
+                        </p>
+
+                        <p className="recent-item__meta">
+                          {task.priority} Priority · {task.status}
+                        </p>
+                      </div>
+                      
+                    </li>
+                    
+                  ))}
+
+                </ul>
+              ) : (
+                <p className="card__empty">
+                  No tasks added yet
+                </p>
+              )}
+                 </section>
+
+                    </aside>
+                  </div>
+              );
 }
 
 export default MainLayout;
