@@ -14,14 +14,29 @@ The application allows users to create, manage, and track tasks with different p
 
 ## ✨ Features
 
+## 📋 Task Management
+
 - ➕ **Create Tasks** – Add new tasks with titles, descriptions, priorities, statuses, and due dates.
 - 🗑️ **Delete Tasks** – Remove tasks that are no longer needed.
-- 🔄 **Task Status Management** – Manage tasks through *Pending*, *In Progress*, and *Completed* statuses.
+- 🔄 **Status Management** – Manage tasks through *Pending*, *In Progress*, and *Completed* statuses.
 - 🏷️ **Priority Management** – Organize tasks by *Low*, *Medium*, and *High* priorities.
 - 📅 **Due Date Management** – Set deadlines for individual tasks.
-- 📊 **Dashboard Overview** – View task statistics and monitor overall progress.
-- 💾 **LocalStorage Integration** – Automatically save task data in the browser.
-- 📱 **Responsive Design** – Access the dashboard seamlessly on different screen sizes.
+
+
+## 📊 Dashboard Features
+
+- **Dashboard Statistics** – View task summaries and monitor overall progress.
+- **Recently Added Tasks** – Display the five most recently created tasks.
+- **Upcoming Tasks** – Display up to five upcoming tasks based on their nearest deadlines.
+- **Automatic Task Filtering** – Exclude overdue and completed tasks from the upcoming tasks section.
+- **Deadline Sorting** – Arrange upcoming tasks by due date, with the nearest deadline first.
+
+
+## 📱 User Interface
+
+- **Responsive Design** – Works across desktop, tablet, and mobile screen sizes.
+- **Clean Dashboard** – Simple and user-friendly interface.
+- **LocalStorage Integration** – Automatically save task data in the browser.
 
 ---
 
@@ -48,6 +63,9 @@ The application allows users to create, manage, and track tasks with different p
 
 ### Task Management
 ![Task Management](./Images/task-management.png)
+
+### Task Management
+![Recend and Upcomming Task](./Images/side_section.png)
 
 ### Add New Task
 ![Add New Task](./Images/new_task.png)
@@ -144,9 +162,10 @@ TaskFlow/
 - Understand React components and component-based architecture.
 - Practice React Hooks such as `useState` and `useEffect`.
 - Understand props and communication between components.
-- Implement full task management CRUD operations.
-- Work with browser `LocalStorage` for state persistence.
-- Develop a responsive and user-friendly web application.
+- Implement task management CRUD operations.
+- Work with browser `LocalStorage` for data persistence.
+- Practice JavaScript array methods such as `filter()`, `map()`, and `sort()`.
+- Develop responsive and user-friendly web applications.
 - Practice version control workflows using Git and GitHub.
 
 ---
