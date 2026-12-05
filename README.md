@@ -56,8 +56,6 @@ The application allows users to create, manage, and track tasks with different p
 
 ## 📸 Screenshots
 
-> **Note:** Add your application screenshots inside a folder named `screenshots` in the project root and update the image paths below to match your actual filenames.
-
 ### Dashboard
 ![Dashboard](./Images/dashboard.png)
 
