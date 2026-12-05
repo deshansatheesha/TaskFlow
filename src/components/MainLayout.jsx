@@ -9,6 +9,25 @@ function MainLayout({mytasks,select_deletetask,updateTaskStatus}){
   const recentTasks = [...mytasks]
   .sort((a, b) => b.id - a.id)
   .slice(0, 5);
+
+  // Get today's date in YYYY-MM-DD format
+  const today = new Date();
+
+  const today_date_upcomming = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
+  // Get upcoming tasks
+  const upcomingTasks = mytasks
+    .filter(task =>
+      task.due_date &&
+      task.due_date >= today_date_upcomming &&
+      task.status !== "Completed"
+    )
+    .sort((a, b) => a.due_date.localeCompare(b.due_date))
+    .slice(0, 5);
     
   return(
         <div className="layout">   
@@ -147,10 +166,65 @@ function MainLayout({mytasks,select_deletetask,updateTaskStatus}){
 
           <aside className="panel">
 
-            {/* <section className="card">
-              <h2 className="card__title">⏰ Upcoming Reminders</h2>
-              <ul className="deadline-list" id="upcoming-list"></ul>
-            </section> */}
+            <section className="card">
+
+              <h2 className="card__title">
+                ⏰ Upcoming Tasks
+              </h2>
+
+              {upcomingTasks.length > 0 ? (
+
+                <ul className="deadline-list">
+
+                  {upcomingTasks.map(task => {
+
+                    const dueDate = new Date(`${task.due_date}T00:00:00`);
+
+                    const month = dueDate.toLocaleString("en-US", {
+                      month: "short"
+                    });
+
+                    const day = dueDate.getDate();
+
+                    const isToday = task.due_date === today_date_upcomming;
+
+                    return (
+                      <li className="deadline" key={task.id}>
+
+                        <div className="deadline__date">
+                          <span>{month.toUpperCase()}</span>
+                          <strong>{day}</strong>
+                        </div>
+
+                        <div className="deadline__info">
+
+                          <p className="deadline__name">
+                            {task.title}
+                          </p>
+
+                          <p className="deadline__meta">
+                            {isToday ? "Due Today" : `Due ${task.due_date}`}
+                            {" · "}
+                            {task.priority} Priority
+                          </p>
+
+                        </div>
+
+                      </li>
+                    );
+                  })}
+
+                </ul>
+
+              ) : (
+
+                <p className="card__empty">
+                  No upcoming tasks
+                </p>
+
+              )}
+
+            </section>
     
             <section className="card">
               <h2 className="card__title">🆕 Recently Added</h2>
