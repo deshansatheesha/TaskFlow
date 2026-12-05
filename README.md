@@ -64,8 +64,8 @@ The application allows users to create, manage, and track tasks with different p
 ### Task Management
 ![Task Management](./Images/task-management.png)
 
-### Task Management
-![Recend and Upcomming Task](./Images/side_section.png)
+### Recently Added Tasks and Upcomming Tasks
+![Recently Added Tasks and Upcomming Tasks](./Images/side_section.png)
 
 ### Add New Task
 ![Add New Task](./Images/new_task.png)
